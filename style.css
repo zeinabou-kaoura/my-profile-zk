@@ -1,0 +1,221 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;500;600;700&display=swap');
+
+
+body {
+    background: #FFE6D4;
+    color: black;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* Header arc-en-ciel néon */
+
+.rainbow-header,
+.neon-header {
+    font-family: 'DynaPuff', cursive;
+}
+
+.rainbow-header {
+    font-size: 38px;
+    font-weight: 700;
+    text-align: center;
+    display: inline-block;
+    position: relative;
+    margin-bottom: 35px;
+
+    /* Dégradé animé dans le texte */
+    background: linear-gradient(
+        90deg,
+        #ff007a,
+        #ff8a00,
+        #ffe600,
+        #51ff00,
+        #00c8ff,
+        #7a00ff,
+        #ff007a
+    );
+    background-size: 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbowText 4s linear infinite;
+
+    /* Glow externe multicolore */
+    text-shadow:
+        0 0 12px rgba(255, 0, 122, 0.6),
+        0 0 22px rgba(255, 136, 0, 0.5),
+        0 0 32px rgba(255, 230, 0, 0.5),
+        0 0 42px rgba(0, 200, 255, 0.5),
+        0 0 52px rgba(122, 0, 255, 0.5);
+}
+
+/* Animation du texte gradient */
+@keyframes rainbowText {
+    0% { background-position: 0%; }
+    100% { background-position: 400%; }
+}
+
+/* Ligne néon arc-en-ciel */
+.rainbow-header::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -12px;
+    width: 120px;
+    height: 5px;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #ff007a,
+        #ff8a00,
+        #ffe600,
+        #51ff00,
+        #00c8ff,
+        #7a00ff,
+        #ff007a
+    );
+    background-size: 300%;
+
+    animation: rainbowLine 3s ease-in-out infinite;
+
+    /* Glow de la ligne */
+    box-shadow:
+        0 0 10px rgba(255, 0, 122, 0.8),
+        0 0 20px rgba(255, 136, 0, 0.8),
+        0 0 30px rgba(255, 230, 0, 0.7),
+        0 0 40px rgba(0, 200, 255, 0.7),
+        0 0 50px rgba(122, 0, 255, 0.7);
+}
+
+/* Animation dégradé de la ligne */
+@keyframes rainbowLine {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+
+
+
+/* Glow rose néon par défaut */
+.icon.glow {
+    background: white;
+    padding: 20px;
+    width: 55px;
+    border-radius: 15px;
+    display: block;
+    margin: auto;
+
+    /* Glow initial rose néon */
+    box-shadow:
+        0 0 8px rgba(255, 0, 102, 0.6),
+        0 0 15px rgba(255, 0, 102, 0.4);
+
+    /* Animation douce */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: neonPulse 2.2s infinite ease-in-out;
+}
+
+/* Glow + mouvement au survol */
+.icon.glow:hover {
+    transform: translateY(-10px) scale(1.08);
+    box-shadow:
+        0 0 12px rgba(255, 0, 150, 0.9),
+        0 0 28px rgba(255, 0, 150, 0.7),
+        0 0 55px rgba(255, 0, 150, 0.6);
+}
+
+/* Animation respiration néon rose */
+@keyframes neonPulse {
+    0% {
+        box-shadow:
+            0 0 8px rgba(255, 0, 102, 0.5),
+            0 0 15px rgba(255, 0, 102, 0.4);
+    }
+    50% {
+        box-shadow:
+            0 0 14px rgba(255, 0, 102, 0.9),
+            0 0 32px rgba(255, 0, 102, 0.6);
+    }
+    100% {
+        box-shadow:
+            0 0 8px rgba(255, 0, 102, 0.5),
+            0 0 15px rgba(255, 0, 102, 0.4);
+    }
+}
+
+
+
+
+/* Custom design with class */
+.container {
+    width: 700px;
+    margin: 40px auto;
+}
+
+.card-white {
+    background-color: white;
+    padding: 4px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    margin: 20px 0px;
+    text-align: center;
+}
+
+.img-circle {
+    border-radius: 45%;
+}
+
+.btn-pink {
+    background-color: grey;
+    color: white;
+    padding: 10px 10 px;
+    border-radius: 4px;
+}
+
+.btn-pink:hover {
+    background-color: darkred;
+    color: #E11584;
+}
+
+.list-inline {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list-inline li {
+  display: inline-block;       /* mieux que inline */
+  padding: 0px 20px;
+}
+
+.list-inline a {
+  text-decoration: none;
+}
+
+.list-inline a img {
+  display: block;
+}
+
+
+/*Adapt the screen size*/
+.container{
+    width: 700px;
+    margin: 40px auto;
+}
+
+@media (max-width: 760px ) {
+    .container {
+        width: 600px;
+    }
+}
+
+@media (max-width: 500px ) {
+    .container {
+        width: 400px;
+    }
+}
